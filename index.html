@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário Exclusivo - Fred Junco</title>
+    <style>
+        /* Estilos Gerais */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d0d0d;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Container Principal */
+        .form-container {
+            background-color: #1a1a1a;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        /* Cabeçalho */
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #00bfa5;
+            padding-bottom: 20px;
+        }
+
+        .form-header h1 {
+            color: #00bfa5;
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .form-header p {
+            font-size: 16px;
+            color: #a0a0a0;
+            margin-top: 8px;
+        }
+
+        /* Seções do Formulário */
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section h2 {
+            color: #00bfa5;
+            font-size: 20px;
+            border-left: 3px solid #00bfa5;
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+
+        /* Campos do Formulário */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #c0c0c0;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            background-color: #2c2c2c;
+            border: 1px solid #444;
+            border-radius: 4px;
+            padding: 12px;
+            color: #e0e0e0;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #00bfa5;
+            box-shadow: 0 0 0 2px rgba(0, 191, 165, 0.3);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Botão de Envio */
+        .submit-btn {
+            background-color: #00bfa5;
+            color: #ffffff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #00a791;
+            transform: translateY(-2px);
+        }
+        
+        /* Mensagem de Status */
+        #status-message {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        #status-message.success {
+            color: #00bfa5;
+        }
+
+        #status-message.error {
+            color: #ff5252;
+        }
+
+        /* Página de Obrigado */
+        .thank-you-page {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .thank-you-page.show {
+            display: block;
+        }
+
+        .thank-you-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #00bfa5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 40px;
+        }
+
+        .thank-you-page h1 {
+            color: #00bfa5;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .thank-you-page p {
+            font-size: 18px;
+            color: #c0c0c0;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <!-- Formulário -->
+        <div id="formContent">
+            <div class="form-header">
+                <h1>Formulário de Onboarding Estratégico</h1>
+                <p>Exclusivo para Fred Junco</p>
+            </div>
+
+            <form id="onboardingForm">
+                <!-- Seção 1: Perfil do Decisor -->
+                <div class="form-section">
+                    <h2>Parte 1 – Perfil do Decisor</h2>
+                    <div class="form-group">
+                        <label for="decisor">Quem normalmente toma a decisão de contratar seus treinamentos ou mentorias? (Ex.: RH, líderes, gestores, donos de empresas)</label>
+                        <input type="text" id="decisor" name="decisor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="faixa_etaria">Qual a faixa etária média desse público?</label>
+                        <input type="text" id="faixa_etaria" name="faixa_etaria" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="escolaridade">Qual é o nível de escolaridade ou a área de atuação mais comum desses decisores?</label>
+                        <input type="text" id="escolaridade" name="escolaridade" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="valor_investimento">O que faz seus clientes sentirem que o investimento valeu a pena?</label>
+                        <textarea id="valor_investimento" name="valor_investimento" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Seção 2: Comunicação e Conteúdo -->
+                <div class="form-section">
+                    <h2>Parte 2 – Comunicação e Conteúdo</h2>
+                    <div class="form-group">
+                        <label for="linguagem">Seu público entende bem termos técnicos ou prefere linguagem simples?</label>
+                        <input type="text" id="linguagem" name="linguagem" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tipo_conteudo">Que tipo de conteúdo chama mais atenção deles (ex.: vídeos curtos, cases, depoimentos, comparativos)?</label>
+                        <input type="text" id="tipo_conteudo" name="tipo_conteudo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="linguagem_atual">Hoje, qual linguagem você utiliza para apresentar seus treinamentos (formal, inspiracional, consultiva)? Isso funciona bem?</label>
+                        <textarea id="linguagem_atual" name="linguagem_atual" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="nova_abordagem">Existe algum tipo de abordagem ou formato que você acredita que aumentaria a percepção de autoridade e valor?</label>
+                        <textarea id="nova_abordagem" name="nova_abordagem" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Seção 3: Descrição do Serviço -->
+                <div class="form-section">
+                    <h2>Parte 3 – Descrição do Serviço</h2>
+                    <div class="form-group">
+                        <label for="servico_oferecido">Qual é exatamente o serviço que você oferece? (ex.: treinamento corporativo, mentoria de vendas, palestras, consultorias)</label>
+                        <input type="text" id="servico_oferecido" name="servico_oferecido" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="publico_alvo">Quem é o público-alvo ideal de cada serviço?</label>
+                        <input type="text" id="publico_alvo" name="publico_alvo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="temas_treinamentos">Em quais áreas ou temas seus treinamentos se concentram? (ex.: liderança, vendas, negociação, RH)</label>
+                        <input type="text" id="temas_treinamentos" name="temas_treinamentos" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="portfolio">Quais soluções existem dentro do seu portfólio? (ex.: treinamentos sob medida, mentoria Xeque-Mate, workshops, palestras, cursos online)</label>
+                        <textarea id="portfolio" name="portfolio" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="diferencial">O que diferencia o seu serviço dos concorrentes?</label>
+                        <textarea id="diferencial" name="diferencial" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="mentoria_xeque_mate">O que é exatamente a Mentoria de Vendas "Xeque-Mate" e para quem ela é indicada?</label>
+                        <textarea id="mentoria_xeque_mate" name="mentoria_xeque_mate" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="diferencial_mentoria">Em que aspectos a Mentoria Xeque-Mate difere de um treinamento convencional de vendas?</label>
+                        <textarea id="diferencial_mentoria" name="diferencial_mentoria" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="fred_junco">Quem é Fred Junco? (resuma sua experiência, trajetória e autoridade na área)</label>
+                        <textarea id="fred_junco" name="fred_junco" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Seção 4: Problemas que o Serviço Resolve -->
+                <div class="form-section">
+                    <h2>Parte 4 – Problemas que o Serviço Resolve</h2>
+                    <div class="form-group">
+                        <label for="dores_resolvidas">Quais dores ou problemas específicos o seu serviço resolve?</label>
+                        <textarea id="dores_resolvidas" name="dores_resolvidas" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="situacao_antes">Que situação típica o cliente vive antes de contratar você?</label>
+                        <textarea id="situacao_antes" name="situacao_antes" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="situacao_depois">Como fica a situação desse cliente depois de passar pelo seu serviço?</label>
+                        <textarea id="situacao_depois" name="situacao_depois" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="urgencia">Por que os clientes precisam desse serviço agora? (urgência, riscos de não contratar)</label>
+                        <textarea id="urgencia" name="urgencia" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Seção 5: Benefícios e Transformações -->
+                <div class="form-section">
+                    <h2>Parte 5 – Benefícios e Transformações</h2>
+                    <div class="form-group">
+                        <label for="beneficios_praticos">Quais são os principais benefícios práticos que seus clientes obtêm? (ex.: aumento em vendas, redução de turnover, equipe mais engajada)</label>
+                        <textarea id="beneficios_praticos" name="beneficios_praticos" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="beneficios_intangiveis">Quais são os benefícios intangíveis (ex.: confiança, clareza, motivação, mentalidade de crescimento)?</label>
+                        <textarea id="beneficios_intangiveis" name="beneficios_intangiveis" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="transformacao">Qual transformação específica os clientes experimentam após o seu trabalho?</label>
+                        <textarea id="transformacao" name="transformacao" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="proposta_valor">Qual é a proposta de valor única do seu serviço? (por que escolher você e não outro?)</label>
+                        <textarea id="proposta_valor" name="proposta_valor" required></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Enviar Respostas</button>
+                
+                <p id="status-message"></p>
+            </form>
+        </div>
+
+        <!-- Página de Obrigado -->
+        <div id="thankYouPage" class="thank-you-page">
+            <div class="thank-you-icon">✓</div>
+            <h1>Obrigado, Fred!</h1>
+            <p>Suas respostas foram recebidas com sucesso.</p>
+            <p>Vamos analisar todas as informações e entraremos em contato em breve para darmos continuidade ao seu projeto.</p>
+            <p style="margin-top: 30px; color: #00bfa5; font-weight: 500;">Aguarde nosso retorno!</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('onboardingForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            const webhookUrl = 'https://webhook.joaojordaoia.shop/webhook/onboarding';
+            const statusMessage = document.getElementById('status-message');
+
+            statusMessage.textContent = 'Enviando...';
+            statusMessage.className = '';
+            statusMessage.style.display = 'block';
+
+            fetch(webhookUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                }
+                throw new Error('Falha no envio. Código: ' + response.status);
+            })
+            .then(responseData => {
+                console.log('Sucesso:', responseData);
+                
+                // Esconde o formulário e mostra a página de obrigado
+                document.getElementById('formContent').classList.add('hidden');
+                document.getElementById('thankYouPage').classList.add('show');
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                statusMessage.textContent = 'Ocorreu um erro ao enviar o formulário. Tente novamente.';
+                statusMessage.className = 'error';
+            });
+        });
+    </script>
+
+</body>
+</html>
